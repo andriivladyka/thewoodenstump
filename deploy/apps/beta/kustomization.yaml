@@ -1,34 +1,34 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 images:
-- digest: sha256:a7cd7e58ebb2cb118cdcdec660eacf0a26a15376675ab41cefd7c1f0ce6a4cdf
+- digest: sha256:4b7b3ad9c4e8d241fcca0a62d29ede174d1cb63dda1a17c4224fcaae605bc4fa
   name: ghcr.io/andriivladyka/thewoodenstump/anchor
   newName: ghcr.io/andriivladyka/thewoodenstump/anchor
-- digest: sha256:4f49bc43a1806a3793c290f86d9e36d0c36cf1c48e3136cf755aedcb524db7e6
+- digest: sha256:0bc20edd2e11d12b2de8e80aa111ef1a6a6a65a884feb877af48fe4ed38280b1
   name: ghcr.io/andriivladyka/thewoodenstump/billing
   newName: ghcr.io/andriivladyka/thewoodenstump/billing
-- digest: sha256:94709a9574556bf814973c19995f176d4fecdbb475c4d9fe89d42b058247fb25
+- digest: sha256:f4343fb37e958c2a2d0156e580ce4f123895117b8938ad905d4e02d0d49a931b
   name: ghcr.io/andriivladyka/thewoodenstump/board
   newName: ghcr.io/andriivladyka/thewoodenstump/board
-- digest: sha256:43785b2c7afacafce48b4efef848794657950fa10e6d2466d9e763b787c0e445
+- digest: sha256:c1b0fcae5e2cbfdb698ce971ce4ee0206f3cd63262e7318fbfa67d41e109a80c
   name: ghcr.io/andriivladyka/thewoodenstump/bots
   newName: ghcr.io/andriivladyka/thewoodenstump/bots
-- digest: sha256:74340b72bee066caa6704e81e9970638f36a76b96213dba8842470e099f29e06
+- digest: sha256:977def7cc9d83e848f1e358e5f61fe581396e3a34938b60cac385058ed2bdbd1
   name: ghcr.io/andriivladyka/thewoodenstump/edge-auth
   newName: ghcr.io/andriivladyka/thewoodenstump/edge-auth
-- digest: sha256:c10cbc17a7f678d488cfb08d6ac4aa280b34bad69c5e3dfd80a11164b3ca27cd
+- digest: sha256:1956df0549262b8cf4e4ae2d40d4cb65e24f76f1bdd9568edb77ee62e18eb399
   name: ghcr.io/andriivladyka/thewoodenstump/issuer
   newName: ghcr.io/andriivladyka/thewoodenstump/issuer
-- digest: sha256:d4e2b3037b8c71f54ce923485ffed0a93e4a416b366d243cfdb35dcf733464cf
+- digest: sha256:8369fa78ae6763b0aea0ec06c9016a9d9548173d752768ea4697ecc38187f32f
   name: ghcr.io/andriivladyka/thewoodenstump/mcp
   newName: ghcr.io/andriivladyka/thewoodenstump/mcp
-- digest: sha256:7a9b4b45019fd90811f0a060cc5c7a997ae9aad9ac7adc85bc1d56f5d3cc90ec
+- digest: sha256:83be06a074e0187f1ff522bdf7825001815a440d6380f03c527bd2bd78b2209b
   name: ghcr.io/andriivladyka/thewoodenstump/smoke
   newName: ghcr.io/andriivladyka/thewoodenstump/smoke
-- digest: sha256:d2fbd1bb8c3f268e306677ce7562d8cfbcb81c9bb2544a420414ea79f286c93f
+- digest: sha256:d1bd0e16595a4dec5e1969fdb13b54413060e8df59bb8268bc3bd2f6bfa8a954
   name: ghcr.io/andriivladyka/thewoodenstump/trust
   newName: ghcr.io/andriivladyka/thewoodenstump/trust
-- digest: sha256:22ff3622e0b8ca65d0ce6fe46eeaaae4901d1cb99462e73bb7033dc12dd8de67
+- digest: sha256:4f941e4311c8b31f045de4ae7bbd506ac408e6a53248985b63cdfbc9431f6a28
   name: ghcr.io/andriivladyka/thewoodenstump/web
   newName: ghcr.io/andriivladyka/thewoodenstump/web
 resources:
