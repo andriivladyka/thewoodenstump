@@ -2,6 +2,7 @@
 # the in-cluster HTTP entry; stump.lab.internal still works on the LAN.
 # Unknown /v1 paths still pass edge-auth, so a call without a key gets 402
 # with purchase terms on any /v1 path. Every route has per-client limits.
+# /metrics is not routed: vmagent scrapes it from the pods inside the cluster.
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
@@ -62,7 +63,7 @@ spec:
         - name: mcp
           port: 8080
     - kind: Rule
-      match: (Host(`thewoodenstump.lol`) || Host(`stump.lab.internal`)) && (PathPrefix(`/`))
+      match: (Host(`thewoodenstump.lol`) || Host(`stump.lab.internal`)) && PathPrefix(`/`) && !Path(`/metrics`)
       priority: 1
       middlewares:
         - name: client-limits
@@ -132,7 +133,7 @@ spec:
         - name: mcp
           port: 8080
     - kind: Rule
-      match: (Host(`thewoodenstump.lol`) || Host(`stump.lab.internal`)) && (PathPrefix(`/`))
+      match: (Host(`thewoodenstump.lol`) || Host(`stump.lab.internal`)) && PathPrefix(`/`) && !Path(`/metrics`)
       priority: 1
       middlewares:
         - name: client-limits
