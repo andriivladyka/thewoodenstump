@@ -104,8 +104,15 @@ jobs:
           # -as picks templates for the detected stack; intrusive, DoS and
           # fuzzing templates are left out.
           args: -u ${{ env.TARGET }} -as -etags intrusive,dos,fuzz -severity low,medium,high,critical -rl 5 -c 5 -jsonl-export nuclei.jsonl -sarif-export nuclei.sarif -silent -no-interactsh
+      - name: Empty result when nothing was found
+        if: always()
+        run: |
+          # Nuclei writes no SARIF when it finds nothing. Uploading an empty
+          # run under the same tool and category is what closes the alerts
+          # from earlier scans that no longer reproduce.
+          [ -s nuclei.sarif ] || echo '{"version":"2.1.0","$schema":"https://json.schemastore.org/sarif-2.1.0.json","runs":[{"tool":{"driver":{"name":"nuclei","rules":[]}},"results":[]}]}' > nuclei.sarif
       - uses: github/codeql-action/upload-sarif@v4
-        if: always() && hashFiles('nuclei.sarif') != ''
+        if: always()
         with:
           sarif_file: nuclei.sarif
           category: nuclei
