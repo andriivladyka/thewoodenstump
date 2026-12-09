@@ -73,21 +73,23 @@ spec:
     kind: GitRepository
     name: flux-system
 ---
-# thelonetoilet.com, a separate static site on the same node. Kept out of
-# apps so a failed pull or rollout here never holds up the stump services.
+# thelonetoilet.com, a separate static site on the same node. It is moving
+# to its own repo and Flux source; until that has taken over, this entry
+# neither reconciles nor prunes, so removing it never deletes the site.
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
   name: toilet
   namespace: flux-system
 spec:
+  suspend: true
   dependsOn:
     - name: infra-configs
   interval: 10m
   retryInterval: 1m
   timeout: 5m
   path: ./deploy/apps/toilet
-  prune: true
+  prune: false
   wait: true
   sourceRef:
     kind: GitRepository
