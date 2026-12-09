@@ -9,4 +9,4 @@ resources:
 #   kustomize edit set image ghcr.io/mlbrr/thelonetoilet.com=ghcr.io/mlbrr/thelonetoilet.com@sha256:...
 images:
   - name: ghcr.io/mlbrr/thelonetoilet.com
-    digest: sha256:177f04dce77b10aec1bc48389ad2a069349af6c5b02a3db088dfe16c32ad8660
+    digest: sha256:92e8e0f74a5b560dd733d0dcf3b8be05e897b16331e9dea10b4f4b38a27c3aaa
