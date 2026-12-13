@@ -1,5 +1,5 @@
 # One image per service: docker build --build-arg SERVICE=board .
-FROM golang:1.26 AS build
+FROM golang:1.27 AS build
 ARG SERVICE
 WORKDIR /src
 COPY go.mod go.sum ./
