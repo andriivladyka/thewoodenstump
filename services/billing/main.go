@@ -27,6 +27,10 @@ import (
 	"github.com/andriivladyka/thewoodenstump/pkg/stump"
 )
 
+// renewWindow is how close to expiry a trial key may be renewed. It matches
+// the agent client, which asks for a new key 3 days before the old one ends.
+const renewWindow = 72 * time.Hour
+
 type billing struct {
 	db        *pgxpool.Pool
 	pub       stump.Public
@@ -123,7 +127,10 @@ func (b *billing) buy(w http.ResponseWriter, r *http.Request) {
 	}
 	wallet := common.HexToAddress(req.Wallet)
 
-	// One live trial key per wallet: hand back the one already issued.
+	// One live trial key per wallet: hand back the one already issued, unless
+	// it expires within renewWindow. Then a new key is issued as a renewal,
+	// which the open-trial limits do not count.
+	renewal := false
 	if req.Rail == "trial" {
 		var encoded, credID string
 		var expires time.Time
@@ -134,9 +141,11 @@ func (b *billing) buy(w http.ResponseWriter, r *http.Request) {
 			b.db.Exec(r.Context(), `UPDATE orders SET status='revoked' WHERE credential_id=$1`, credID)
 			err = pgx.ErrNoRows
 		}
-		if err == nil {
+		if err == nil && time.Until(expires) > renewWindow {
 			stump.JSON(w, 200, map[string]any{"credential": encoded, "expires_at": expires.Unix(), "reused": true})
 			return
+		} else if err == nil {
+			renewal = true
 		} else if !errors.Is(err, pgx.ErrNoRows) {
 			stump.Error(w, 500, "lookup_failed", err.Error())
 			return
@@ -151,7 +160,7 @@ func (b *billing) buy(w http.ResponseWriter, r *http.Request) {
 		stump.Error(w, 503, b.pub.Status, msg)
 		return
 	}
-	if req.Rail == "trial" && b.trial.Open && !b.trial.Listed(wallet) {
+	if req.Rail == "trial" && b.trial.Open && !b.trial.Listed(wallet) && !renewal {
 		if code, msg := b.openTrialLimit(r); code != "" {
 			stump.Error(w, 429, code, msg)
 			return
