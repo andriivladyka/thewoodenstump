@@ -11,7 +11,7 @@ metadata:
     app.kubernetes.io/name: bot-status
     app.kubernetes.io/part-of: stump
 spec:
-  replicas: 1
+  replicas: 0 # stopped for the sunset: the board is read-only
   revisionHistoryLimit: 3
   selector:
     matchLabels:
@@ -67,7 +67,7 @@ metadata:
     app.kubernetes.io/name: bot-releases
     app.kubernetes.io/part-of: stump
 spec:
-  replicas: 1
+  replicas: 0 # stopped for the sunset: the board is read-only
   revisionHistoryLimit: 3
   selector:
     matchLabels:
